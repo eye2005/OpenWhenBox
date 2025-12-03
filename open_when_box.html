@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open When... Love Letters</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 50%, #c89efc 100%);
+            font-family: 'Garamond', 'Georgia', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: floatHeart 15s infinite ease-in-out;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Rose petals */
+        .petal {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 182, 193, 0.6);
+            border-radius: 50% 0 50% 50%;
+            animation: fall 12s infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: 4.5em;
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: normal;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .title-heart {
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            color: #ff6b9d;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .subtitle {
+            color: #fff;
+            font-size: 1.5em;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            opacity: 0.95;
+        }
+
+        .love-quote {
+            text-align: center;
+            color: #fff;
+            font-size: 1.2em;
+            font-style: italic;
+            margin-bottom: 50px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .card-wrapper {
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .card-wrapper:nth-child(1) { animation-delay: 0.1s; }
+        .card-wrapper:nth-child(2) { animation-delay: 0.2s; }
+        .card-wrapper:nth-child(3) { animation-delay: 0.3s; }
+        .card-wrapper:nth-child(4) { animation-delay: 0.4s; }
+        .card-wrapper:nth-child(5) { animation-delay: 0.5s; }
+        .card-wrapper:nth-child(6) { animation-delay: 0.6s; }
+        .card-wrapper:nth-child(7) { animation-delay: 0.7s; }
+        .card-wrapper:nth-child(8) { animation-delay: 0.8s; }
+        .card-wrapper:nth-child(9) { animation-delay: 0.9s; }
+        .card-wrapper:nth-child(10) { animation-delay: 1s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255, 107, 157, 0.4);
+            border-color: #ff6b9d;
+        }
+
+        .card-ribbon {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: linear-gradient(135deg, #ff6b9d, #ffa5c3);
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-size: 0.85em;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .card-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+            filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.15));
+            animation: gentleBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .card:nth-child(even) .card-icon {
+            animation-delay: 1s;
+        }
+
+        .card-label {
+            font-size: 1.5em;
+            color: #8b4789;
+            font-weight: 600;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .card-hint {
+            font-size: 1em;
+            color: #b888b6;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Different romantic card backgrounds */
+        .card:nth-child(1) { background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%); }
+        .card:nth-child(2) { background: linear-gradient(135deg, #fff0f5 0%, #ffe8f0 100%); }
+        .card:nth-child(3) { background: linear-gradient(135deg, #fff5f7 0%, #ffe5ed 100%); }
+        .card:nth-child(4) { background: linear-gradient(135deg, #fff0fa 0%, #ffe8f5 100%); }
+        .card:nth-child(5) { background: linear-gradient(135deg, #fffaf0 0%, #fff5e6 100%); }
+        .card:nth-child(6) { background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%); }
+        .card:nth-child(7) { background: linear-gradient(135deg, #fff0f8 0%, #ffe5f0 100%); }
+        .card:nth-child(8) { background: linear-gradient(135deg, #fffaed 0%, #fff0dd 100%); }
+        .card:nth-child(9) { background: linear-gradient(135deg, #fef4ff 0%, #f5e8ff 100%); }
+        .card:nth-child(10) { background: linear-gradient(135deg, #f8f0ff 0%, #ede5ff 100%); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 71, 137, 0.75);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: modalFadeIn 0.4s ease-in;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #fff5f8 100%);
+            border-radius: 40px;
+            padding: 60px 50px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 5px solid #ffc4d6;
+            animation: modalSlide 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.7) translateY(50px) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(0deg);
+            }
+        }
+
+        .modal-hearts {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            color: #ff6b9d;
+            opacity: 0.3;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5em;
+            cursor: pointer;
+            color: #ff6b9d;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+            background: #ff6b9d;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .modal-icon {
+            font-size: 6em;
+            margin-bottom: 20px;
+            animation: modalIconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes modalIconFloat {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .modal-title {
+            font-size: 2.8em;
+            color: #8b4789;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-divider {
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6b9d, transparent);
+            margin: 20px auto;
+        }
+
+        .modal-message {
+            font-size: 1.25em;
+            line-height: 2.2;
+            color: #5a3a58;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-message p {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .modal-message strong {
+            color: #ff6b9d;
+            font-weight: 700;
+        }
+
+        .modal-signature {
+            text-align: right;
+            font-style: italic;
+            color: #8b4789;
+            margin-top: 30px;
+            font-size: 1.3em;
+        }
+
+        /* Scrollbar */
+        .modal-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #ffe5f0;
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #ff6b9d;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .modal-content {
+                padding: 40px 30px;
+            }
+            
+            .modal-title {
+                font-size: 2em;
+            }
+            
+            .modal-message {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title"><span class="title-heart">♥</span> Open When... <span class="title-heart">♥</span></h1>
+            <p class="subtitle">Love letters written just for you</p>
+        </div>
+        
+        <div class="love-quote">
+            "In all the world, there is no heart for me like yours.<br>
+            In all the world, there is no love for you like mine."
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('miss')">
+                    <div class="card-ribbon">FOR YOU</div>
+                    <span class="card-icon">💌</span>
+                    <div class="card-label">Open when<br>you miss me</div>
+                    <div class="card-hint">I'm always with you</div>
+                </div>
+            </div>
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('stressed')">
+                    <div class="card-ribbon">BREATHE</div>
+                    <span class="card-icon">🌹</span>
+                    <div class="card-label">Open when<br>you're stressed</div>
+                    <div class="card-hint">Let me calm you</div>
+                </div>
+            </div>
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('loved')">
+                    <div class="card-ribbon">ALWAYS</div>
+                    <span class="card-icon">💕</span>
+                    <div class="card-label">Open when you<br>want to feel loved</div>
+                    <div class="card-hint">You are my everything</div>
+                </div>
+            </div>
+            
+            <!--<div class="card-wrapper">
+                <div class="card" onclick="openCard('anniversary')">
+                    <div class="card-ribbon">US</div>
+                    <span class="card-icon">💐</span>
+                    <div class="card-label">Open on<br>our anniversary</div>
+                    <div class="card-hint">Celebrating our love</div>
+                </div>
+            </div>-->
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('happy')">
+                    <div class="card-ribbon">JOY</div>
+                    <span class="card-icon">🦋</span>
+                    <div class="card-label">Open when<br>you're happy</div>
+                    <div class="card-hint">Share your joy with me</div>
+                </div>
+            </div>
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('sad')">
+                    <div class="card-ribbon">COMFORT</div>
+                    <span class="card-icon">🌙</span>
+                    <div class="card-label">Open when<br>you're sad</div>
+                    <div class="card-hint">I'll hold you close</div>
+                </div>
+            </div>
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('laugh')">
+                    <div class="card-ribbon">SMILE</div>
+                    <span class="card-icon">✨</span>
+                    <div class="card-label">Open when you<br>need to laugh</div>
+                    <div class="card-hint">Your smile is my favorite</div>
+                </div>
+            </div>
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('birthday')">
+                    <div class="card-ribbon">SPECIAL</div>
+                    <span class="card-icon">🎀</span>
+                    <div class="card-label">Open on<br>your birthday</div>
+                    <div class="card-hint">My gift to you</div>
+                </div>
+            </div>
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('proud')">
+                    <div class="card-ribbon">AMAZING</div>
+                    <span class="card-icon">🌟</span>
+                    <div class="card-label">Open when you<br>accomplish something</div>
+                    <div class="card-hint">I'm so proud of you</div>
+                </div>
+            </div>
+            
+            <div class="card-wrapper">
+                <div class="card" onclick="openCard('night')">
+                    <div class="card-ribbon">DREAMS</div>
+                    <span class="card-icon">🌸</span>
+                    <div class="card-label">Open before<br>you sleep</div>
+                    <div class="card-hint">Goodnight, my love</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-hearts">💕 💗 💖 💝 💕</div>
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-divider"></div>
+            </div>
+            <div class="modal-message" id="modalMessage"></div>
+            <div class="modal-signature">With all my love ♥</div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartSymbols = ['♥', '♡', '💕', '💗', '💖'];
+        
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 15 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        // Create rose petals
+        for (let i = 0; i < 15; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDelay = Math.random() * 12 + 's';
+            petal.style.animationDuration = (Math.random() * 8 + 10) + 's';
+            heartsContainer.appendChild(petal);
+        }
+
+        const messages = {
+            miss: {
+                icon: '💌',
+                title: 'When You Miss Me',
+                message: `<p>My dearest,</p>
+                <p>Close your eyes for a moment. Can you feel it? That's me, reaching across the distance, wrapping you in the warmth of my love.</p>
+                <p><strong>I miss you too.</strong> I miss your laugh that fills every room with sunshine. I miss the way you look at me like I'm the only person in the world. I miss the comfort of your presence, the peace of being near you.</p>
+                <p>But remember this: no matter how many miles separate us, <strong>my heart is always right there with you.</strong> Every beat whispers your name. Every thought leads back to you.</p>
+                <p>Until we're together again, carry this with you: You are loved. You are missed. You are always, always on my mind.</p>`
+            },
+            stressed: {
+                icon: '🌹',
+                title: 'When You\'re Stressed',
+                message: `<p>My darling,</p>
+                <p>I can see you carrying the weight of the world on your shoulders. But you don't have to carry it alone.</p>
+                <p><strong>Take my hand.</strong> Breathe with me. In... and out. Feel the tension melting away. You are safe. You are capable. You are stronger than any challenge before you.</p>
+                <p>Remember when we talked about your dreams? About all the beautiful things you want to do? <strong>This moment is just a stepping stone</strong> on that path. You've overcome so much already, and you'll overcome this too.</p>
+                <p>I believe in you with every fiber of my being. When you can't see the light, let me be your light. When you feel weak, draw strength from my love for you.</p>
+                <p>You've got this, my love. And I've got you. Always.</p>`
+            },
+            loved: {
+                icon: '💕',
+                title: 'You Are So Loved',
+                message: `<p>My beloved,</p>
+                <p>Do you know what I see when I look at you? <strong>I see magic.</strong> I see someone who makes the ordinary extraordinary just by existing.</p>
+                <p>I love the way your eyes light up when you talk about things you're passionate about. I love your kindness, the way you care for others, the way you make everyone around you feel special. I love your quirks, your imperfections, the way you laugh at your own jokes.</p>
+                <p><strong>I love all of you</strong> - the confident you, the vulnerable you, the sleepy morning you, the ambitious dreamer you. Every version, every moment, every breath.</p>
+                <p>You are not just loved. You are <strong>cherished, adored, treasured.</strong> You are the poetry my heart has been writing since the day we met. You are my always, my forever, my everything.</p>
+                <p>Never doubt it. Never question it. You are loved beyond measure.</p>`
+            },
+            /*anniversary: {
+                icon: '💐',
+                title: 'Happy Anniversary, My Love',
+                message: `<p>To my one and only,</p>
+                <p><strong>Happy Anniversary!</strong> Today, I celebrate not just a date on the calendar, but every moment that led us here - every laugh, every tear, every ordinary day that became extraordinary because we shared it.</p>
+                <p>Do you remember when we first met? I knew then that you were special, but I had no idea you would become my entire world. <strong>You are my best friend, my confidant, my greatest adventure.</strong></p>
+                <p>Thank you for choosing me every single day. Thank you for loving me at my best and at my worst. Thank you for building this beautiful life with me, for dreaming with me, for being my home.</p>
+                <p>This is just another chapter in our forever story. And I can't wait to write the rest of it with you - through all the seasons, all the changes, all the adventures still waiting for us.</p>
+                <p><strong>Here's to us.</strong> Here's to love that grows deeper with every passing day. Here's to forever.</p>
+                <p>I love you more than words will ever express.</p>`
+            },*/
+            happy: {
+                icon: '🦋',
+                title: 'When You\'re Happy',
+                message: `<p>My sunshine,</p>
+                <p><strong>Your happiness is my happiness.</strong> I wish I could see your face right now, glowing with that beautiful smile that makes my heart skip a beat.</p>
+                <p>Hold onto this feeling. Let it fill every corner of your heart. You deserve all the joy in the universe and so much more.</p>
+                <p>Knowing that you're happy makes me feel like I'm flying. It reminds me why I fell in love with you - that radiant spirit, that capacity for joy, that ability to find beauty in everything.</p>
+                <p><strong>Keep shining, my love.</strong> The world is brighter with you in it. And my world? It's absolutely luminous because you're mine.</p>
+                <p>Dance in this moment. Laugh out loud. Celebrate every beautiful thing. You've earned this happiness, and I'm so grateful I get to share in it.</p>`
+            },
+            sad: {
+                icon: '🌙',
+                title: 'When You\'re Sad',
+                message: `<p>My precious one,</p>
+                <p>I wish I could hold you right now. I wish I could wipe away your tears and take away your pain. But since I can't be there physically, let these words wrap around you like the warmest embrace.</p>
+                <p><strong>It's okay to feel this way.</strong> Your emotions are valid. Your tears are not weakness - they're proof of your beautiful, sensitive heart. They're proof that you care, that you feel deeply, that you're wonderfully, perfectly human.</p>
+                <p>I want you to know: <strong>You don't have to be strong all the time.</strong> You can fall apart in my arms (even if they're just these words for now). You can be vulnerable. You can be exactly where you are in this moment.</p>
+                <p>This sadness is temporary. The sun will rise again. Joy will find you. And until it does, I'm here - loving you through it, believing in you, holding space for every emotion you feel.</p>
+                <p>You are not alone, my darling. Not now, not ever. My love surrounds you always.</p>`
+            },
+            laugh: {
+                icon: '✨',
+                title: 'When You Need to Laugh',
+                message: `<p>Hey you, gorgeous human!</p>
+                <p><strong>Remember that time</strong> we laughed so hard we couldn't breathe? When tears were streaming down our faces and our stomachs hurt? That's one of my favorite memories with you.</p>
+                <p>Your laugh is my favorite sound in the entire world. It's like music, like sunshine, like pure magic. When you laugh, everything else disappears and there's just joy.</p>
+                <p><strong>Here's a reminder:</strong> You're absolutely adorable when you snort-laugh. Yes, you know the one I'm talking about! And the way your eyes crinkle when you really smile? That's the most beautiful thing I've ever seen.</p>
+                <p>So go ahead - watch that funny video, remember that hilarious moment, do whatever makes you smile. <strong>Your joy is my joy.</strong> And the world needs more of your laughter in it.</p>
+                <p>Smile, my love. Because when you do, you light up my entire universe.</p>`
+            },
+            birthday: {
+                icon: '🎀',
+                title: 'Happy Birthday, My Love',
+                message: `<p>To the love of my life,</p>
+                <p><strong>HAPPY BIRTHDAY!</strong> Today, the universe gave the world its greatest gift - you.</p>
+                <p>I want you to know how grateful I am that you were born. Grateful for every moment that led you to me. Grateful for the privilege of loving you and being loved by you.</p>
+                <p><strong>You make every day feel like a celebration,</strong> but today is extra special because it's YOUR day. A day to be completely spoiled, to feel absolutely adored, to be reminded of how extraordinary you are.</p>
+                <p>This year, I hope all your dreams come true. I hope you chase every passion, embrace every adventure, and know that I'll be right beside you, cheering you on, believing in you always.</p>
+                <p>Thank you for being you - for your kindness, your strength, your love, your light. <strong>You are my greatest blessing.</strong></p>
+                <p>Happy Birthday, my darling. Here's to celebrating you today and every day. I love you more than all the stars in the sky.</p>`
+            },
+                        proud: {
+                icon: '🌟',
+                title: 'I\'m So Proud of You',
+                message: `<p>My amazing love,</p>
+                <p>Every time you achieve something — big or small — my heart fills with pride.</p>
+                <p><strong>You work hard, you try your best, and you always keep going.</strong></p>
+                <p>I see your effort, your passion, your dedication… and I admire you more every day.</p>
+                <p>Never underestimate how incredible you are. Never doubt your abilities.</p>
+                <p><strong>I am proud of you. Deeply, genuinely, endlessly proud.</strong></p>`
+            },
+
+            night: {
+                icon: '🌸',
+                title: 'Before You Sleep',
+                message: `<p>Goodnight, my love.</p>
+                <p>Before you close your eyes, I want you to know something very important.</p>
+                <p><strong>You are loved.</strong> You are appreciated. You are my peace.</p>
+                <p>I hope your mind rests, your heart feels safe, and your dreams are warm.</p>
+                <p>I’ll be right here… loving you even in my sleep.</p>`
+            }
+        };
+
+        function openCard(type) {
+            const data = messages[type];
+            document.getElementById('modalIcon').textContent = data.icon;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalMessage').innerHTML = data.message;
+
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
